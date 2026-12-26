@@ -298,6 +298,35 @@ h1 {
   font-size: 0.85rem;
 }
 
+.pub-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.6rem;
+}
+.pub-list .pub-actions .proj-link { margin-top: 0; }
+.pdf-btn {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.pdf-btn:hover { background: var(--accent); color: var(--bg); }
+
+.pdf-viewer {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  min-height: 480px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-alt);
+}
+
 .pub-list { list-style: none; margin: 0; padding: 0; }
 
 .pub-list li {
