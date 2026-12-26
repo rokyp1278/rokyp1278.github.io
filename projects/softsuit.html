@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compact Physical-AI Computer and Soft Suit Development — Park, Minseok</title>
+<meta name="description" content="MSIT-funded national R&amp;D project at ETRI: reverse-engineering a commercial hip exoskeleton for real-time sensor streaming, motion-capture synchronization, and sensor-minimal gait-state estimation for a soft suit.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/css/style.css?v=19">
+</head>
+<body>
+
+<header class="term-bar">
+  <a href="/" class="home-btn" aria-label="Home"><img src="/assets/logo.png" alt="Home" class="home-logo"></a>
+  <nav class="term-nav">
+    <a href="/#about">About</a>
+    <a href="/#career">Career</a>
+    <a href="/#research">Research</a>
+    <a href="/#projects">Projects</a>
+    <a href="/#publications">Publications</a>
+  </nav>
+  <button class="term-nav-toggle" id="navToggle" aria-label="toggle menu">☰</button>
+</header>
+
+<main>
+  <article class="detail">
+    <a href="/#projects" class="back-link">← Back to projects</a>
+
+    <span class="detail-kicker">Project</span>
+    <h1 class="detail-title">Compact Physical-AI Computer and Soft Suit Development</h1>
+    <p class="pub-title-kr">피지컬AI 소형컴퓨터와 이를 적용한 소프트슈트 개발</p>
+
+    <div class="detail-meta">
+      <span><span class="label">Period</span><span class="val">Jul. 2026 – Aug. 2026</span></span>
+      <span><span class="label">Funding</span><span class="val">National R&amp;D project, Ministry of Science and ICT (MSIT), Republic of Korea</span></span>
+      <span><span class="label">Host</span><span class="val"><a href="https://enseptionteam.github.io/" target="_blank" rel="noopener">EnSeption Team</a>, Electronics and Telecommunications Research Institute (ETRI)</span></span>
+      <span><span class="label">Role</span><span class="val">Summer research intern (advisor: Hanvit Kim, Senior Researcher)</span></span>
+      <span><span class="label">Stack</span><span class="val">Python · BLE GATT · Android APK / native library analysis · Xsens motion capture</span></span>
+    </div>
+
+    <section class="detail-section">
+      <h2>The problem</h2>
+      <p>The project builds a compact on-body computer for physical AI and a soft suit that runs on it.
+      Developing the suit's control requires walking data from a real wearable device, but the
+      commercial hip exoskeleton used as the reference platform exposes no SDK or API: its sensor
+      stream is only visible to the manufacturer's own app. The original plan was to attach extra
+      sensors to the device, which would have taken about a month.</p>
+      <figure class="detail-figure">
+        <img src="/assets/exoskeleton.jpg" alt="A Marine wearing a powered lower-limb exoskeleton during a ceremony">
+        <figcaption>A powered lower-limb exoskeleton in use. Illustrative photo, not the project
+        device. Photo: Sgt. Scott Achtemeier, USMC, public domain, via Wikimedia Commons.</figcaption>
+      </figure>
+    </section>
+
+    <section class="detail-section">
+      <h2>Reading a sensor stream the firmware does not expose</h2>
+      <p>Instead of adding hardware, I proposed reverse-engineering the device and traced its data path
+      end to end:</p>
+      <ul>
+        <li><strong>Wireless</strong> — the BLE GATT link between the device and its app.</li>
+        <li><strong>App</strong> — the Android APK and its native library.</li>
+        <li><strong>Firmware</strong> — the device firmware itself.</li>
+      </ul>
+      <p>Within two weeks this gave real-time streaming of 15 sensor channels at 200 Hz with no
+      manufacturer app in the loop.</p>
+    </section>
+
+    <section class="detail-section">
+      <h2>Synchronizing with motion capture</h2>
+      <p>To use the exoskeleton data as training and evaluation material, it has to line up with
+      ground-truth kinematics from an Xsens motion-capture suit. Aligning the two devices on a common
+      sync reference reduced the timing error between them from about 50 ms to 2–5 ms. The acquisition
+      pipeline was then packaged as a standalone Windows executable so that later experiments in the
+      project could collect synchronized data without the development environment.</p>
+    </section>
+
+    <section class="detail-section">
+      <h2>Gait-state estimation from a single hip sensor</h2>
+      <p>With the data in hand, I studied how much of the walking state the minimal signal can
+      reconstruct: estimating continuous gait phase and the four main foot-contact events — heel
+      strike, foot flat, heel off, and toe off — from hip-angle sensing alone, without the plantar
+      pressure sensors or distal IMUs that existing estimators depend on.</p>
+      <p>Temporal convolutional networks trained on the sagittal hip angles and their derived angular
+      velocities reached a phase RMSE of 2.84 % and median event-timing errors of 5, 15, 40, and 10 ms
+      for the four events on public datasets. Transferred to the commercial exoskeleton and scored
+      against synchronized video, they reached F1 scores of 0.99, 0.95, 0.94, and 0.96 at a ±200 ms
+      tolerance. This suggests the hip encoders already on such devices can support gait-state
+      estimation for soft-suit control without adding sensors.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="term-footer">
+  <span id="clock"></span>
+  <span class="footer-sep">|</span>
+  <span>© <span id="year"></span> Park, Minseok</span>
+</footer>
+
+<script src="/js/script.js"></script>
+</body>
+</html>
